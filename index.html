@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiPer · PAIRS Lab</title>
+<meta name="description" content="HiPer: learning hierarchical persistence beliefs for lifelong open-vocabulary object maps. Which objects stay? Paper, code, video and results.">
+<meta property="og:title" content="Which Objects Stay? Learning Hierarchical Persistence Beliefs for Lifelong Open-Vocabulary Object Maps">
+<meta property="og:description" content="HiPer · preprint · PAIRS Lab">
+<meta property="og:image" content="images/teaser.jpg">
+<meta name="theme-color" content="#063a7a">
+<link rel="icon" href="https://pairs-lab.github.io/images/brand/pairs-lab-icon-32.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="lab" href="https://pairs-lab.github.io/"><img src="https://pairs-lab.github.io/images/brand/pairs-lab-horizontal.png" alt="PAIRS Lab" width="120" height="35"></a>
+    <nav class="toc" aria-label="Sections">
+      <a href="#abstract">Abstract</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#qualitative">Qualitative</a><a href="#ablation">Ablation</a><a href="#cite">Cite</a>
+    </nav>
+    <a class="gh" href="https://github.com/thanhnguyencanh/HiPer" aria-label="Code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero hero-paper">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="venue"><span>Preprint</span> 2026 · submitted</p>
+      <h1>HiPer</h1>
+      <p class="subtitle">Which objects stay? Learning hierarchical persistence beliefs for lifelong open-vocabulary object maps</p>
+      <p class="authors">
+        <a href="https://thanhnguyencanh.github.io/">Thanh Nguyen Canh</a><sup>1</sup>,
+        Haolan Zhang<sup>1</sup>,
+        <a href="https://www.jaist.ac.jp/robot/">Nak Young Chong</a><sup>1,2,*</sup>
+      </p>
+      <p class="affils"><sup>1</sup>Japan Advanced Institute of Science and Technology &nbsp; <sup>2</sup>Hanyang University &nbsp; <sup>*</sup>Corresponding author</p>
+      <div class="actions">
+        <a class="btn" href="https://arxiv.org/abs/2611.07662">arXiv <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/thanhnguyencanh/HiPer">Code <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="#video">Video <span aria-hidden="true">▶</span></a>
+      </div>
+    </div>
+    <figure class="teaser">
+      <video autoplay muted loop playsinline poster="videos/teaser.jpg" aria-label="HiPer keeping an open-vocabulary object map of a kitchen with a probability for each object"><source src="videos/teaser.mp4" type="video/mp4"></video>
+      <figcaption>Each object carries its own belief that it is still where it was last seen.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap"><dl class="counters" id="headline"></dl></div>
+</section>
+
+<section class="block" id="abstract">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">01 · Abstract</p>
+      <h2>After an object leaves view, is it <em>still there</em>?</h2>
+    </div>
+    <div class="prose">
+      <p>Lifelong object maps must estimate whether an object remains at its previously observed location after it leaves view. Existing persistence filters rely on class-based survival priors, which are hard to apply reliably in open-vocabulary settings.</p>
+      <p>We introduce <strong>HiPer</strong>, a hierarchical persistence filter that learns persistence beliefs from data rather than semantic categories. For a new object, HiPer <strong>retrieves visually and geometrically similar training instances</strong> and estimates an initial survival rate from their histories, with no class labels. This initializes a <strong>conjugate Beta belief</strong> over the object's survival probability, updated in closed form from detections and misses under Rosen's persistence-filter framework. When an object is <strong>re-identified at a new location</strong>, its belief moves with it, so the map learns object-specific mobility over time.</p>
+      <p>On 120 held-out simulated sequences HiPer performs best among the compared methods; retrieval-based priors beat CLIP-derived label priors, and object-specific online learning adds further gains. On 47 held-out 3RScan environments the retrieval prior also beats state-of-the-art baselines in real-world settings.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="figure"><img src="images/teaser.jpg" alt="Four sessions of a held-out THOR-Lifelong sequence (top) and the predicted probability that each object stays in place (bottom)." width="860" height="330" loading="lazy"><figcaption>Fig. 1: which objects stay? Four sessions of a held-out sequence and HiPer's predicted probability that each object stays.</figcaption></figure>
+  </div>
+</section>
+
+<section class="block alt" id="video">
+  <div class="wrap">
+    <p class="kicker">02 · Video</p>
+    <h2>HiPer in three minutes</h2>
+    <div class="yt" id="yt" data-id="ROkIWwPV85I">
+      <button type="button" class="yt-play" aria-label="Play the HiPer video on YouTube">
+        <img src="images/video-poster.jpg" alt="" loading="lazy">
+        <span class="yt-btn" aria-hidden="true">▶</span>
+        <span class="yt-note">Plays from YouTube (youtube-nocookie.com) when you click</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="method">
+  <div class="wrap">
+    <p class="kicker">03 · Method</p>
+    <h2>A belief per object, learned from similar objects</h2>
+    <figure class="figure"><img src="images/overview-system.jpg" alt="HiPer overview: association turns each session into one piece of evidence per map object (hit, miss or moved); a retrieval-based prior initializes a Beta belief over survival that is updated in closed form; the map is maintained by pruning objects whose belief drops." width="863" height="384" loading="lazy"><figcaption>Fig. 2: overview of HiPer on a held-out sequence.</figcaption></figure>
+    <ol class="steps">
+      <li><b>1</b><h3>Cross-session association</h3><p>Each session becomes one piece of evidence per map object: seen in place (hit), not seen (miss) or moved.</p></li>
+      <li><b>2</b><h3>Survival prior by retrieval</h3><p>A new object retrieves training instances similar in DINOv2 and CLIP appearance and in geometry, and inherits a survival rate from their persistence histories, without class labels.</p></li>
+      <li><b>3</b><h3>Hierarchical persistence filter</h3><p>A conjugate Beta belief over the object's survival rate is updated in closed form from hits and misses, inside Rosen's persistence filter.</p></li>
+      <li><b>4</b><h3>Beliefs move with objects</h3><p>When an object is re-identified somewhere else, its belief is transferred, so the map learns how mobile that specific object is.</p></li>
+      <li><b>5</b><h3>Environment adaptation</h3><p>An optional hazard multiplier, learned online from all objects in the map, rescales every survival model for environments busier or calmer than training.</p></li>
+      <li><b>6</b><h3>Map maintenance</h3><p>After each session, objects whose predicted probability of still being there falls below a threshold are removed from the map.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block alt" id="results">
+  <div class="wrap">
+    <p class="kicker">04 · Results</p>
+    <h2>Persistence prediction on simulated and real data</h2>
+    <p class="lead">Pick a dataset and a metric. NLL, Brier and ECE measure how good the predicted probabilities are (lower is better); AUC measures how well stayed and moved objects are separated (higher is better).</p>
+    <div class="tabs" role="tablist" id="ds-tabs"></div>
+    <p class="scenario-info" id="ds-info"></p>
+    <div class="metric-row" id="metric-tabs" role="group" aria-label="Metric"></div>
+    <figure class="chart" id="res-chart"><figcaption><strong id="res-title"></strong><span id="res-sub"></span></figcaption><div class="bars"></div></figure>
+    <p class="verdict" id="res-verdict" role="status"></p>
+    <div class="table-scroll"><table class="stage-table" id="res-table"></table></div>
+  </div>
+</section>
+
+<section class="block" id="qualitative">
+  <div class="wrap">
+    <p class="kicker">05 · Qualitative</p>
+    <h2>What the maps look like</h2>
+    <figure class="figure figure-narrow"><img src="images/qualitative-prob.jpg" alt="Qualitative results on a THOR-Lifelong sequence: objects colored by predicted probability of remaining in place until the next session; black rings mark objects that actually moved." width="860" height="843" loading="lazy"><figcaption>Fig. 4: THOR-Lifelong. Color shows the predicted probability of staying until the next session; black rings mark objects that moved.</figcaption></figure>
+    <div class="two-figs">
+      <figure class="figure"><img src="images/qualitative-rscan.jpg" alt="Qualitative results on a 3RScan environment." width="860" height="1004" loading="lazy"><figcaption>Fig. 8: a 3RScan environment.</figcaption></figure>
+      <figure class="figure"><img src="images/qualitative-real.jpg" alt="Qualitative results on an ObChange room: objects on tables and shelves seen from above, colored by predicted presence at the next visit." width="860" height="507" loading="lazy"><figcaption>Fig. 9: an ObChange room, objects colored by predicted presence at the next visit.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="ablation">
+  <div class="wrap">
+    <p class="kicker">06 · Ablation</p>
+    <h2>Which parts matter</h2>
+    <div class="metric-row" id="abl-tabs" role="group" aria-label="Ablation dataset"></div>
+    <figure class="chart" id="abl-chart"><figcaption><strong id="abl-title"></strong><span>NLL increase over full HiPer when one component is removed · longer = that part matters more</span></figcaption><div class="bars"></div></figure>
+    <p class="note">On THOR, replacing the retrieved prior with a hand-set class table and dropping appearance from association hurt the most; a single pooled rate and CLIP class rates also lose accuracy. Switch to 3RScan to compare.</p>
+  </div>
+</section>
+
+<section class="block" id="cite">
+  <div class="wrap">
+    <p class="kicker">07 · Cite</p>
+    <h2>Citation</h2>
+    <div class="bib"><pre id="bibtex">@misc{canh2026hiper,
+  title         = {Which Objects Stay? Learning Hierarchical Persistence Beliefs for Lifelong Open-Vocabulary Object Maps},
+  author        = {Canh, Thanh Nguyen and Zhang, Haolan and Chong, Nak Young},
+  eprint        = {2611.07662},
+  archivePrefix = {arXiv},
+  year          = {2026}
+}</pre><button type="button" class="copy" id="copy-bib">Copy</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>© 2026 the authors · <a href="https://pairs-lab.github.io/">PAIRS Lab</a> · Results shown are from the arXiv version (2611.07662v1).</p>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
